@@ -72,7 +72,6 @@ particlesGeometry.setAttribute('position', new THREE.BufferAttribute(position, 3
 particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
 
 
-
 // Material
 const particlesMaterial = new THREE.PointsMaterial({
     size: 0.1,
@@ -91,8 +90,8 @@ particlesMaterial.vertexColors = true
 //particlesMaterial.map = particleTexture
 
 // Points
-const partciles = new THREE.Points(particlesGeometry, particlesMaterial)
-scene.add(partciles)
+const particles = new THREE.Points(particlesGeometry, particlesMaterial)
+scene.add(particles)
 
 /**
  * Camera
@@ -129,6 +128,18 @@ const clock = new THREE.Clock()
 const tick = () =>
 {
     const elapsedTime = clock.getElapsedTime()
+
+    // Update particles
+    // particles.rotation.y = elapsedTime * 0.011
+    // particles.rotation.z = elapsedTime * 0.02
+    for(let i = 0; i < count; i++)
+    {
+        const i3 = i * 3
+
+        const x = particlesGeometry.attributes.position.array[i3]
+        particlesGeometry.attributes.position.array[i3 + 1] = Math.sin(elapsedTime + x)
+    }
+    particlesGeometry.attributes.position.needsUpdate = true
 
     // Update controls
     controls.update()
