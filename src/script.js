@@ -18,15 +18,16 @@ const scene = new THREE.Scene()
  * Textures
  */
 const textureLoader = new THREE.TextureLoader()
+const particleTexture = textureLoader.load('/textures/particles/2.png', (tex) => console.log('loaded', tex))
 
 /**
  * Test cube
  */
-const cube = new THREE.Mesh(
-    new THREE.BoxGeometry(1, 1, 1),
-    new THREE.MeshBasicMaterial()
-)
-scene.add(cube)
+// const cube = new THREE.Mesh(
+//     new THREE.BoxGeometry(1, 1, 1),
+//     new THREE.MeshBasicMaterial()
+// )
+// scene.add(cube)
 
 /**
  * Sizes
@@ -52,8 +53,53 @@ window.addEventListener('resize', () =>
 })
 
 /**
- * Camera
+ * Particles
  */
+// Geometry
+const particlesGeometry = new THREE.BufferGeometry(1, 32, 32)
+const count = 8000
+
+const position = new Float32Array(count * 3) // for x, y, and z values
+const colors = new Float32Array(count * 3)
+
+for(let i =0; i < count * 3; i++) 
+{
+    position[i] = (Math.random() - 0.5) * 10 // random value b/w -0.5 and 0.5
+    colors[i] = (Math.random())
+}
+
+particlesGeometry.setAttribute('position', new THREE.BufferAttribute(position, 3)) // creates buffer attribute specifying each point has 3 values
+particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+
+// Material
+const particlesMaterial = new THREE.PointsMaterial({
+    size: 0.1,
+    sizeAttenuation: true,
+    color: new THREE.Color('#ff88cc'),
+    //map: particleTexture,
+    transparent: true,
+    alphaMap: particleTexture,
+    depthWrite: false,
+    alphaTest: 0.001,
+    //depthTest: false
+    blending: THREE.AdditiveBlending
+})
+
+//particlesMaterial.map = particleTexture
+
+// Points
+const partciles = new THREE.Points(particlesGeometry, particlesMaterial)
+scene.add(partciles)
+
+/**
+ * Camera
+*/
+// const cube = new THREE.Mesh(
+//     new THREE.BoxGeometry(1, 1, 1),
+//     new THREE.MeshBasicMaterial()
+// )
+// scene.add(cube)
+
 // Base camera
 const camera = new THREE.PerspectiveCamera(75, sizes.width / sizes.height, 0.1, 100)
 camera.position.z = 3
