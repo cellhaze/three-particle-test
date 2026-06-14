@@ -71,11 +71,13 @@ for(let i =0; i < count * 3; i++)
 particlesGeometry.setAttribute('position', new THREE.BufferAttribute(position, 3)) // creates buffer attribute specifying each point has 3 values
 particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
 
+
+
 // Material
 const particlesMaterial = new THREE.PointsMaterial({
     size: 0.1,
     sizeAttenuation: true,
-    color: new THREE.Color('#ff88cc'),
+    color: new THREE.Color('#bcf4d8'),
     //map: particleTexture,
     transparent: true,
     alphaMap: particleTexture,
@@ -85,6 +87,7 @@ const particlesMaterial = new THREE.PointsMaterial({
     blending: THREE.AdditiveBlending
 })
 
+particlesMaterial.vertexColors = true
 //particlesMaterial.map = particleTexture
 
 // Points
